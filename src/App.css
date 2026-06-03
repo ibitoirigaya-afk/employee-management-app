@@ -17,12 +17,16 @@ main {
 
 h1 {
   margin-bottom: 24px;
+  color: #000;
   font-size: 32px;
+  font-weight: 800;
 }
 
 h2 {
   margin-bottom: 16px;
+  color: #000;
   font-size: 22px;
+  font-weight: 800;
 }
 
 section {
