@@ -207,3 +207,34 @@ GitHubに反映します。
 ```bash
 git push
 ```
+
+## 本番用Dockerでの起動方法
+
+本番想定のDocker構成では、Reactアプリをビルドし、Nginxで配信します。
+
+開発用Dockerでは Vite の開発サーバーを使用しますが、本番用Dockerでは `npm run build` で作成された `dist` フォルダを Nginx で配信します。
+
+### 起動手順
+
+```bash
+docker compose -f docker-compose.prod.yml up
+```
+
+起動後、ブラウザで以下にアクセスします。
+
+```txt
+http://localhost:8080
+```
+
+### 停止方法
+
+```bash
+docker compose -f docker-compose.prod.yml down
+```
+
+## Docker構成の違い
+
+| 種類 | 使用ファイル | 起動コマンド | URL | 内容 |
+|---|---|---|---|---|
+| 開発用 | Dockerfile / docker-compose.yml | docker compose up | <http://localhost:5173> | Vite開発サーバーで起動 |
+| 本番用 | Dockerfile.prod / docker-compose.prod.yml | docker compose -f docker-compose.prod.yml up | <http://localhost:8080> | ReactをビルドしてNginxで配信 |
